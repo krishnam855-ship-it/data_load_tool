@@ -106,7 +106,6 @@ class BigQuerySqlClient(SqlClientBase[bigquery.Client], DBTransaction):
     @raise_open_connection_error
     def open_connection(self) -> bigquery.Client:
         self._client = bigquery.Client(
-            self.project_id,
             credentials=self.credentials.to_native_credentials(),
             location=self.location,
         )
